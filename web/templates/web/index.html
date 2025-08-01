@@ -1,0 +1,27 @@
+{% extends 'web/base.html' %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Todos los productos</h2>
+
+<div class="row">
+  {% for producto in productos %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        {% if producto.imagen %}
+          <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+          <p class="card-text">{{ producto.descripcion|truncatechars:80 }}</p>
+          <p><strong>${{ producto.precio }}</strong></p>
+          <a href="{% url 'web:producto_detalle' producto.id %}" class="btn btn-outline-primary btn-sm">Ver</a>
+          <a href="{% url 'web:agregar_producto' producto.id %}" class="btn btn-success btn-sm">Agregar al carrito</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No hay productos disponibles.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'web/base.html' %}
+{% block title %}Detalle del Producto{% endblock %}
+
+{% block content %}
+<div class="card mb-4 shadow">
+  <div class="row g-0">
+    <div class="col-md-5">
+      {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}" class="img-fluid rounded-start" alt="{{ producto.nombre }}">
+      {% else %}
+        <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" class="img-fluid rounded-start">
+      {% endif %}
+    </div>
+    <div class="col-md-7">
+      <div class="card-body">
+        <h3 class="card-title">{{ producto.nombre }}</h3>
+        <p class="card-text">{{ producto.descripcion }}</p>
+        <p class="text-success fs-5 fw-bold">$ {{ producto.precio }}</p>
+        <a href="{% url 'web:agregar_producto' producto.id %}" class="btn btn-success">Agregar al carrito</a>
+        <a href="{% url 'web:index' %}" class="btn btn-outline-secondary">Volver</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

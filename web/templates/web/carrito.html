@@ -1,0 +1,39 @@
+{% extends 'web/base.html' %}
+{% block title %}Carrito{% endblock %}
+
+{% block content %}
+<h2>Tu carrito</h2>
+
+{% if carrito %}
+<table class="table table-bordered table-hover">
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Cantidad</th>
+      <th>Subtotal</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in carrito %}
+      <tr>
+        <td>{{ item.producto.nombre }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>${{ item.subtotal }}</td>
+        <td>
+          <a href="{% url 'web:aumentar_producto' item.producto.id %}" class="btn btn-sm btn-primary">+</a>
+          <a href="{% url 'web:disminuir_producto' item.producto.id %}" class="btn btn-sm btn-warning">-</a>
+          <a href="{% url 'web:eliminar_producto' item.producto.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p class="text-end fw-bold">Total: ${{ total }}</p>
+<a href="{% url 'web:vaciar_carrito' %}" class="btn btn-outline-danger">Vaciar carrito</a>
+<a href="{% url 'web:registrar_pedido' %}" class="btn btn-success">Finalizar pedido</a>
+{% else %}
+<p>No hay productos en tu carrito.</p>
+{% endif %}
+{% endblock %}
